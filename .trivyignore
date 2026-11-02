@@ -1,0 +1,15 @@
+# ============================================================
+# Procédure d'exemption - vulnérabilités acceptées temporairement
+# Chaque exemption : raison + validation + date d'expiration
+# ============================================================
+
+# CVE-2026-47884 (spring-webmvc, CRITICAL) - RCE via XsltView
+# Raison : l'application est une API REST JSON, aucune vue XSLT n'est utilisée -> non exploitable.
+# Correctif disponible uniquement en Spring Framework 7 (Spring Boot 4) : migration planifiée.
+# Validé par : binôme projet DevSecOps - 03/11/2026
+CVE-2026-47884 exp:2027-01-31
+
+# CVE-2026-47890 (spring-webmvc) - corruption de flux Server-Sent Events
+# Raison : aucun endpoint SSE dans l'application -> non exploitable.
+# Validé par : binôme projet DevSecOps - 03/11/2026
+CVE-2026-47890 exp:2027-01-31
