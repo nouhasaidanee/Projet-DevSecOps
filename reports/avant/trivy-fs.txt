@@ -1,0 +1,1131 @@
+2026-11-02T23:19:41+01:00	INFO	[vuln] Vulnerability scanning is enabled
+2026-11-02T23:19:41+01:00	INFO	[misconfig] Misconfiguration scanning is enabled
+2026-11-02T23:19:41+01:00	INFO	[checks-client] Using existing checks from cache	path="/home/test/.cache/trivy/policy/content"
+2026-11-02T23:19:42+01:00	INFO	[secret] Secret scanning is enabled
+2026-11-02T23:19:42+01:00	INFO	[secret] If your scanning is slow, please try '--scanners vuln,misconfig' to disable secret scanning
+2026-11-02T23:19:42+01:00	INFO	[secret] Please see https://trivy.dev/docs/v0.76/guide/scanner/secret#recommendation for faster secret detection
+2026-11-02T23:19:43+01:00	INFO	Number of language-specific files	num=1
+2026-11-02T23:19:43+01:00	INFO	[pom] Detecting vulnerabilities...
+2026-11-02T23:19:43+01:00	INFO	Detected config files	num=9
+
+Report Summary
+
+┌─────────────────────────────┬────────────┬─────────────────┬─────────┬───────────────────┐
+│           Target            │    Type    │ Vulnerabilities │ Secrets │ Misconfigurations │
+├─────────────────────────────┼────────────┼─────────────────┼─────────┼───────────────────┤
+│ pom.xml                     │    pom     │       69        │    -    │         -         │
+├─────────────────────────────┼────────────┼─────────────────┼─────────┼───────────────────┤
+│ Dockerfile                  │ dockerfile │        -        │    -    │         2         │
+├─────────────────────────────┼────────────┼─────────────────┼─────────┼───────────────────┤
+│ k8s/configmap-spring.yaml   │ kubernetes │        -        │    -    │         1         │
+├─────────────────────────────┼────────────┼─────────────────┼─────────┼───────────────────┤
+│ k8s/deploy-spring.yaml      │ kubernetes │        -        │    -    │        18         │
+├─────────────────────────────┼────────────┼─────────────────┼─────────┼───────────────────┤
+│ k8s/deploy-sql.yaml         │ kubernetes │        -        │    -    │        16         │
+├─────────────────────────────┼────────────┼─────────────────┼─────────┼───────────────────┤
+│ k8s/pv-sql.yaml             │ kubernetes │        -        │    -    │         0         │
+├─────────────────────────────┼────────────┼─────────────────┼─────────┼───────────────────┤
+│ k8s/pvc-sql.yaml            │ kubernetes │        -        │    -    │         0         │
+├─────────────────────────────┼────────────┼─────────────────┼─────────┼───────────────────┤
+│ k8s/secret-spring.yaml      │ kubernetes │        -        │    -    │         0         │
+├─────────────────────────────┼────────────┼─────────────────┼─────────┼───────────────────┤
+│ k8s/service-spring.yaml     │ kubernetes │        -        │    -    │         0         │
+├─────────────────────────────┼────────────┼─────────────────┼─────────┼───────────────────┤
+│ k8s/service-sql.yaml        │ kubernetes │        -        │    -    │         0         │
+├─────────────────────────────┼────────────┼─────────────────┼─────────┼───────────────────┤
+│ reports/avant/gitleaks.json │    text    │        -        │    2    │         -         │
+└─────────────────────────────┴────────────┴─────────────────┴─────────┴───────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+pom.xml (pom)
+=============
+Total: 69 (UNKNOWN: 0, LOW: 10, MEDIUM: 25, HIGH: 24, CRITICAL: 10)
+
+┌────────────────────────────────────────────────────┬────────────────┬──────────┬────────┬───────────────────┬───────────────────────────────┬──────────────────────────────────────────────────────────────┐
+│                      Library                       │ Vulnerability  │ Severity │ Status │ Installed Version │         Fixed Version         │                            Title                             │
+├────────────────────────────────────────────────────┼────────────────┼──────────┼────────┼───────────────────┼───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ ch.qos.logback:logback-core                        │ CVE-2025-11226 │ MEDIUM   │ fixed  │ 1.5.18            │ 1.5.19, 1.3.16                │ ch.qos.logback/logback-core: Conditional abitrary code       │
+│                                                    │                │          │        │                   │                               │ execution in logback-core                                    │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2025-11226                   │
+│                                                    ├────────────────┼──────────┤        │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-10532 │ LOW      │        │                   │ 1.5.34                        │ Deserialization of untrusted data vulnerability in QOS.CH    │
+│                                                    │                │          │        │                   │                               │ Sarl logback ...                                             │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-10532                   │
+│                                                    ├────────────────┤          │        │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-1225  │          │        │                   │ 1.5.25                        │ ch.qos.logback/logback-core: Malicious logback.xml           │
+│                                                    │                │          │        │                   │                               │ configuration file allows instantiation of arbitrary classes │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-1225                    │
+│                                                    ├────────────────┤          │        │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-9828  │          │        │                   │ 1.5.33                        │ Deserialization of untrusted data vulnerability in QOS.CH    │
+│                                                    │                │          │        │                   │                               │ Sarl logback ...                                             │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-9828                    │
+├────────────────────────────────────────────────────┼────────────────┼──────────┤        ├───────────────────┼───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ com.fasterxml.jackson.core:jackson-core            │ CVE-2026-68494 │ HIGH     │        │ 2.19.2            │ 2.18.8, 2.21.4                │ com.fasterxml.jackson.core/jackson-core:                     │
+│                                                    │                │          │        │                   │                               │ tools.jackson.core/jackson-core: jackson-core: Denial of     │
+│                                                    │                │          │        │                   │                               │ Service via incomplete fix in async JSON...                  │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-68494                   │
+│                                                    ├────────────────┤          │        │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-89407 │          │        │                   │ 2.18.11, 2.21.7, 2.22.3       │ com.fasterxml.jackson/jackson-core:                          │
+│                                                    │                │          │        │                   │                               │ tools.jackson.core/jackson-core: Jackson-core: Denial of     │
+│                                                    │                │          │        │                   │                               │ Service via regular expression backtracking                  │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-89407                   │
+│                                                    ├────────────────┤          │        │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-89425 │          │        │                   │ 2.21.7, 2.22.3, 2.18.11       │ com.fasterxml.jackson.core/jackson-core: Jackson-core:       │
+│                                                    │                │          │        │                   │                               │ Denial of Service via unbounded StringBuilder growth during  │
+│                                                    │                │          │        │                   │                               │ malformed token...                                           │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-89425                   │
+│                                                    ├────────────────┼──────────┤        │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-18401 │ MEDIUM   │        │                   │ 2.21.1, 2.18.6                │ tools.jackson.core/jackson-core:                             │
+│                                                    │                │          │        │                   │                               │ com.fasterxml.jackson.core/jackson-core: jackson-core:       │
+│                                                    │                │          │        │                   │                               │ Denial of Service due to number length bypass in...          │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-18401                   │
+├────────────────────────────────────────────────────┼────────────────┼──────────┤        │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ com.fasterxml.jackson.core:jackson-databind        │ CVE-2026-54512 │ HIGH     │        │                   │ 2.18.8, 3.1.4, 2.21.4         │ jackson-databind: jackson-databind: Arbitrary code execution │
+│                                                    │                │          │        │                   │                               │ via PolymorphicTypeValidator bypass                          │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-54512                   │
+│                                                    ├────────────────┤          │        │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-54513 │          │        │                   │ 2.18.8, 2.21.4, 3.1.4         │ jackson-databind: Jackson-databind: Security bypass allows   │
+│                                                    │                │          │        │                   │                               │ arbitrary code execution                                     │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-54513                   │
+│                                                    ├────────────────┤          │        │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-68497 │          │        │                   │ 2.18.10, 2.21.6, 2.22.2       │ com.fasterxml.jackson.core/jackson-databind:                 │
+│                                                    │                │          │        │                   │                               │ tools.jackson.core/jackson-databind: jackson-databind: CPU   │
+│                                                    │                │          │        │                   │                               │ Denial of Service via unbounded numeric parsing              │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-68497                   │
+│                                                    ├────────────────┤          │        │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-91776 │          │        │                   │ 2.18.11, 2.21.7, 2.22.3       │ jackson-databind: com.fasterxml.jackson/jackson-core:        │
+│                                                    │                │          │        │                   │                               │ jackson-databind: Denial of Service via unbounded cache      │
+│                                                    │                │          │        │                   │                               │ growth in TypeDeserializerBase...                            │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-91776                   │
+│                                                    ├────────────────┤          │        │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-91777 │          │        │                   │ 2.21.7, 2.18.11, 2.22.3       │ com.fasterxml.jackson.core/jackson-databind:                 │
+│                                                    │                │          │        │                   │                               │ tools.jackson.core:jackson-databind: Jackson-databind:       │
+│                                                    │                │          │        │                   │                               │ Denial of Service via quadratic forward-reference completion │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-91777                   │
+│                                                    ├────────────────┼──────────┤        │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-19032 │ MEDIUM   │        │                   │ 2.18.10, 2.21.6, 2.22.2       │ com.fasterxml.jackson.core/jackson-databind:                 │
+│                                                    │                │          │        │                   │                               │ tools.jackson.core/jackson-databind: Jackson-databind:       │
+│                                                    │                │          │        │                   │                               │ Uncontrolled URI scheme resolution in Path deserialization   │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-19032                   │
+│                                                    ├────────────────┤          │        │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-54514 │          │        │                   │ 2.18.8, 2.21.4, 3.1.4         │ jackson-databind: jackson-databind: Information Disclosure   │
+│                                                    │                │          │        │                   │                               │ via Eager DNS Resolution                                     │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-54514                   │
+│                                                    ├────────────────┤          │        │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-54515 │          │        │                   │ 3.1.4, 2.18.9, 2.21.5, 2.22.1 │ jackson-databind: jackson-databind: Ignored properties can   │
+│                                                    │                │          │        │                   │                               │ be unexpectedly modified                                     │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-54515                   │
+│                                                    ├────────────────┤          │        │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-59888 │          │        │                   │ 2.18.8, 2.21.4                │ com.fasterxml.jackson.core/jackson-databind:                 │
+│                                                    │                │          │        │                   │                               │ tools.jackson.core/jackson-databind: jackson-databind:       │
+│                                                    │                │          │        │                   │                               │ @JsonIgnore bypass in Java Records                           │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-59888                   │
+│                                                    ├────────────────┤          │        │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-59889 │          │        │                   │ 2.21.5, 2.18.9, 2.22.1        │ com.fasterxml.jackson.core/jackson-databind:                 │
+│                                                    │                │          │        │                   │                               │ Jackson-databind: Privilege escalation via improper handling │
+│                                                    │                │          │        │                   │                               │ of @JsonUnwrapped properties                                 │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-59889                   │
+│                                                    ├────────────────┤          │        │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-77310 │          │        │                   │ 2.18.9, 2.21.5, 2.22.1        │ com.fasterxml.jackson.core/jackson-databind:                 │
+│                                                    │                │          │        │                   │                               │ jackson-databind: Server-Side Request Forgery and internal   │
+│                                                    │                │          │        │                   │                               │ host enumeration via eager DNS...                            │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-77310                   │
+│                                                    ├────────────────┤          │        │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-83557 │          │        │                   │ 2.18.10, 2.21.6, 2.22.2       │ com.fasterxml.jackson.core/jackson-databind:                 │
+│                                                    │                │          │        │                   │                               │ tools.jackson.core/jackson-databind: jackson-databind: Path  │
+│                                                    │                │          │        │                   │                               │ traversal via incomplete type validation                     │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-83557                   │
+├────────────────────────────────────────────────────┼────────────────┼──────────┤        ├───────────────────┼───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ commons-collections:commons-collections            │ CVE-2015-7501  │ CRITICAL │        │ 3.2.1             │ 3.2.2                         │ apache-commons-collections: InvokerTransformer code          │
+│                                                    │                │          │        │                   │                               │ execution during deserialisation                             │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2015-7501                    │
+│                                                    ├────────────────┼──────────┤        │                   │                               ├──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2015-6420  │ HIGH     │        │                   │                               │ Insecure Deserialization in Apache Commons Collection        │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2015-6420                    │
+├────────────────────────────────────────────────────┼────────────────┼──────────┤        ├───────────────────┼───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ org.apache.commons:commons-lang3                   │ CVE-2025-48924 │ MEDIUM   │        │ 3.17.0            │ 3.18.0                        │ commons-lang/commons-lang: org.apache.commons/commons-lang3: │
+│                                                    │                │          │        │                   │                               │ Uncontrolled Recursion vulnerability in Apache Commons Lang  │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2025-48924                   │
+├────────────────────────────────────────────────────┼────────────────┼──────────┤        ├───────────────────┼───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ org.apache.commons:commons-text                    │ CVE-2022-42889 │ CRITICAL │        │ 1.9               │ 1.10.0                        │ apache-commons-text: variable interpolation RCE              │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2022-42889                   │
+├────────────────────────────────────────────────────┼────────────────┼──────────┤        ├───────────────────┼───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ org.apache.logging.log4j:log4j-api                 │ CVE-2026-49844 │ MEDIUM   │        │ 2.24.3            │ 2.25.5, 2.26.1                │ org.apache.logging.log4j/log4j-api: Apache Log4j API:        │
+│                                                    │                │          │        │                   │                               │ Malformed JSON output due to improper encoding of...         │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-49844                   │
+├────────────────────────────────────────────────────┼────────────────┼──────────┤        ├───────────────────┼───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ org.apache.tomcat.embed:tomcat-embed-core          │ CVE-2026-41293 │ CRITICAL │        │ 10.1.44           │ 9.0.118, 10.1.55, 11.0.22     │ tomcat-coyote: Apache Tomcat: HTTP/2 request headers not     │
+│                                                    │                │          │        │                   │                               │ validated                                                    │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-41293                   │
+│                                                    ├────────────────┤          │        │                   │                               ├──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-43512 │          │        │                   │                               │ tomcat-coyote: Apache Tomcat: Authentication bypass via      │
+│                                                    │                │          │        │                   │                               │ digest authentication                                        │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-43512                   │
+│                                                    ├────────────────┤          │        │                   │                               ├──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-43515 │          │        │                   │                               │ tomcat-coyote: tomcat: Improper Authorization allows         │
+│                                                    │                │          │        │                   │                               │ security bypass                                              │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-43515                   │
+│                                                    ├────────────────┤          │        │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-65182 │          │        │                   │ 11.0.25, 10.1.58, 9.0.121     │ tomcat: Apache Tomcat: Security constraint bypass due to     │
+│                                                    │                │          │        │                   │                               │ improper access control                                      │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-65182                   │
+│                                                    ├────────────────┤          │        │                   │                               ├──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-65905 │          │        │                   │                               │ tomcat: Apache Tomcat: Authentication bypass via limited     │
+│                                                    │                │          │        │                   │                               │ replay attack in DIGEST authenticator...                     │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-65905                   │
+│                                                    ├────────────────┤          │        │                   │                               ├──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-68525 │          │        │                   │                               │ tomcat: Apache Tomcat: Unauthorized resource access via FORM │
+│                                                    │                │          │        │                   │                               │ authentication bypass                                        │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-68525                   │
+│                                                    ├────────────────┼──────────┤        │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2025-55752 │ HIGH     │        │                   │ 11.0.11, 10.1.45, 9.0.109     │ tomcat: org.apache.tomcat/tomcat-catalina: Apache Tomcat:    │
+│                                                    │                │          │        │                   │                               │ Directory traversal via rewrite with possible RCE            │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2025-55752                   │
+│                                                    ├────────────────┤          │        │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-24734 │          │        │                   │ 11.0.18, 10.1.52, 9.0.115     │ tomcat: Apache Tomcat: Certificate revocation bypass due to  │
+│                                                    │                │          │        │                   │                               │ improper OCSP response validation...                         │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-24734                   │
+│                                                    ├────────────────┤          │        │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-24880 │          │        │                   │ 9.0.116, 10.1.52, 11.0.20     │ Apache Tomcat: Apache Tomcat: HTTP Request/Response          │
+│                                                    │                │          │        │                   │                               │ Smuggling via invalid chunk extension                        │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-24880                   │
+│                                                    ├────────────────┤          │        │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-34483 │          │        │                   │ 9.0.116, 10.1.54, 11.0.21     │ Apache Tomcat: Apache Tomcat: Information disclosure due to  │
+│                                                    │                │          │        │                   │                               │ improper encoding in JsonAccessLogValve...                   │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-34483                   │
+│                                                    ├────────────────┤          │        │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-34487 │          │        │                   │ 9.0.117, 10.1.54, 11.0.21     │ Apache Tomcat: Apache Tomcat: Information disclosure via     │
+│                                                    │                │          │        │                   │                               │ sensitive data in log files...                               │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-34487                   │
+│                                                    ├────────────────┤          │        │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-41284 │          │        │                   │ 9.0.118, 10.1.55, 11.0.22     │ tomcat: Apache Tomcat: Denial of Service due to uncontrolled │
+│                                                    │                │          │        │                   │                               │ resource allocation                                          │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-41284                   │
+│                                                    ├────────────────┤          │        │                   │                               ├──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-42498 │          │        │                   │                               │ tomcat-coyote: Apache Tomcat: Information disclosure due to  │
+│                                                    │                │          │        │                   │                               │ HTTP Authentication Header exposure during...                │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-42498                   │
+│                                                    ├────────────────┤          │        │                   │                               ├──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-43513 │          │        │                   │                               │ tomcat-catalina: Apache Tomcat: Improper Handling of Case    │
+│                                                    │                │          │        │                   │                               │ Sensitivity in LockOutRealm                                  │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-43513                   │
+│                                                    ├────────────────┼──────────┤        │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2025-66614 │ MEDIUM   │        │                   │ 11.0.15, 10.1.50, 9.0.113     │ tomcat: Client certificate verification bypass due to        │
+│                                                    │                │          │        │                   │                               │ virtual host mapping                                         │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2025-66614                   │
+│                                                    ├────────────────┤          │        │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-25854 │          │        │                   │ 9.0.116, 10.1.53, 11.0.20     │ Apache Tomcat: Apache Tomcat: Open Redirect vulnerability    │
+│                                                    │                │          │        │                   │                               │ via LoadBalancerDrainingValve                                │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-25854                   │
+│                                                    ├────────────────┼──────────┤        │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2025-55754 │ LOW      │        │                   │ 11.0.11, 10.1.45, 9.0.109     │ org.apache.tomcat/tomcat-juli: tomcat: Apache Tomcat:        │
+│                                                    │                │          │        │                   │                               │ console manipulation                                         │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2025-55754                   │
+│                                                    ├────────────────┤          │        │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2025-61795 │          │        │                   │ 11.0.12, 10.1.47, 9.0.110     │ tomcat: org.apache.tomcat/tomcat-catalina: Apache Tomcat:    │
+│                                                    │                │          │        │                   │                               │ Denial of service                                            │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2025-61795                   │
+│                                                    ├────────────────┤          │        │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-43514 │          │        │                   │ 9.0.118, 10.1.55, 11.0.22     │ tomcat: Apache Tomcat: Information disclosure via AJP secret │
+│                                                    │                │          │        │                   │                               │ timing discrepancy                                           │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-43514                   │
+├────────────────────────────────────────────────────┼────────────────┼──────────┤        ├───────────────────┼───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ org.springframework.boot:spring-boot               │ CVE-2026-40973 │ HIGH     │        │ 3.5.5             │ 4.0.6, 3.5.14                 │ Spring Boot: Spring Boot: Arbitrary Code Execution and       │
+│                                                    │                │          │        │                   │                               │ Session Hijacking via predictable...                         │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-40973                   │
+├────────────────────────────────────────────────────┼────────────────┼──────────┤        │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ org.springframework.boot:spring-boot-autoconfigure │ CVE-2026-41001 │ MEDIUM   │        │                   │ 4.0.7, 3.5.15                 │ spring-boot: Spring Boot: Local attacker can manipulate data │
+│                                                    │                │          │        │                   │                               │ directory due to predictable...                              │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-41001                   │
+├────────────────────────────────────────────────────┼────────────────┼──────────┤        ├───────────────────┼───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ org.springframework.data:spring-data-commons       │ CVE-2026-41695 │ HIGH     │        │ 3.5.3             │ 4.0.6, 3.5.12                 │ Spring Data Commons: Spring Data Commons: Denial of Service  │
+│                                                    │                │          │        │                   │                               │ via crafted property...                                      │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-41695                   │
+│                                                    ├────────────────┤          │        │                   │                               ├──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-41716 │          │        │                   │                               │ Spring Data Commons: Spring Data Commons: Denial of Service  │
+│                                                    │                │          │        │                   │                               │ due to cache...                                              │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-41716                   │
+│                                                    ├────────────────┼──────────┤        │                   │                               ├──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-41711 │ MEDIUM   │        │                   │                               │ Spring Data Commons: Spring Data Commons: Denial of Service  │
+│                                                    │                │          │        │                   │                               │ via parsing Sort...                                          │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-41711                   │
+│                                                    ├────────────────┤          │        │                   │                               ├──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-41721 │          │        │                   │                               │ Spring Data Commons: Spring Data Commons: Denial of Service  │
+│                                                    │                │          │        │                   │                               │ via specially crafted...                                     │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-41721                   │
+├────────────────────────────────────────────────────┼────────────────┼──────────┤        ├───────────────────┼───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ org.springframework:spring-core                    │ CVE-2025-41249 │ HIGH     │        │ 6.2.10            │ 6.2.11                        │ org.springframework/spring-core: Spring Framework Annotation │
+│                                                    │                │          │        │                   │                               │ Detection Vulnerability                                      │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2025-41249                   │
+│                                                    ├────────────────┼──────────┤        │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-41848 │ LOW      │        │                   │ 7.0.8, 6.2.19                 │ spring-framework: Spring Framework: Regular Expression       │
+│                                                    │                │          │        │                   │                               │ Denial of Service in AntPathMatcher                          │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-41848                   │
+├────────────────────────────────────────────────────┼────────────────┼──────────┤        │                   │                               ├──────────────────────────────────────────────────────────────┤
+│ org.springframework:spring-expression              │ CVE-2026-41850 │ HIGH     │        │                   │                               │ spring-framework: Spring Framework: Denial of Service via    │
+│                                                    │                │          │        │                   │                               │ specially crafted SpEL expressions                           │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-41850                   │
+│                                                    ├────────────────┼──────────┤        │                   │                               ├──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-41851 │ MEDIUM   │        │                   │                               │ Spring Framework: Spring Framework: Denial of Service via    │
+│                                                    │                │          │        │                   │                               │ unbounded cache growth in...                                 │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-41851                   │
+│                                                    ├────────────────┼──────────┤        │                   │                               ├──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-41852 │ LOW      │        │                   │                               │ spring-framework: org.springframework/spring-expression:     │
+│                                                    │                │          │        │                   │                               │ Spring Framework: SpEL vulnerability allows unintended       │
+│                                                    │                │          │        │                   │                               │ application logic invocation                                 │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-41852                   │
+├────────────────────────────────────────────────────┼────────────────┼──────────┤        │                   │                               ├──────────────────────────────────────────────────────────────┤
+│ org.springframework:spring-web                     │ CVE-2026-41854 │ MEDIUM   │        │                   │                               │ spring-framework: Spring Framework: Server-Side Request      │
+│                                                    │                │          │        │                   │                               │ Forgery via incorrect host parsing                           │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-41854                   │
+├────────────────────────────────────────────────────┼────────────────┼──────────┤        │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ org.springframework:spring-webmvc                  │ CVE-2026-47884 │ CRITICAL │        │                   │ 7.0.9                         │ org.springframework/spring-webmvc: Spring Framework: Remote  │
+│                                                    │                │          │        │                   │                               │ Code Execution via improper path limitation in XsltView...   │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-47884                   │
+│                                                    ├────────────────┤          │        │                   │                               ├──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-47890 │          │        │                   │                               │ org.springframework/spring-webmvc:                           │
+│                                                    │                │          │        │                   │                               │ org.springframework/spring-webflux: Spring Framework: Stream │
+│                                                    │                │          │        │                   │                               │ corruption in Server-Sent Events (SSE) with view...          │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-47890                   │
+│                                                    ├────────────────┼──────────┤        │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-41842 │ HIGH     │        │                   │ 7.0.8, 6.2.19                 │ spring-framework: Spring Framework: Denial of Service when   │
+│                                                    │                │          │        │                   │                               │ resolving static resources                                   │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-41842                   │
+│                                                    ├────────────────┤          │        │                   │                               ├──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-41845 │          │        │                   │                               │ org.springframework: Spring Framework: Cross-site scripting  │
+│                                                    │                │          │        │                   │                               │ (XSS) via incorrect JavaScript escaping                      │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-41845                   │
+│                                                    ├────────────────┼──────────┤        │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-22737 │ MEDIUM   │        │                   │ 7.0.6, 6.2.17                 │ Spring Framework: Spring Framework: Information disclosure   │
+│                                                    │                │          │        │                   │                               │ via Java scripting engine enabled template...                │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-22737                   │
+│                                                    ├────────────────┤          │        │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-22745 │          │        │                   │ 7.0.7, 6.2.18                 │ spring-webflux: Spring MVC and Spring WebFlux: Denial of     │
+│                                                    │                │          │        │                   │                               │ Service via slow static...                                   │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-22745                   │
+│                                                    ├────────────────┤          │        │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-41841 │          │        │                   │ 7.0.8, 6.2.19                 │ Spring Framework: Spring MVC and WebFlux applications:       │
+│                                                    │                │          │        │                   │                               │ Information Disclosure via static resource...                │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-41841                   │
+│                                                    ├────────────────┤          │        │                   │                               ├──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-41843 │          │        │                   │                               │ spring-webflux: spring-webmvc: Spring Framework: Information │
+│                                                    │                │          │        │                   │                               │ Disclosure via Path Traversal                                │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-41843                   │
+│                                                    ├────────────────┤          │        │                   │                               ├──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-41844 │          │        │                   │                               │ Spring Framework: Spring Framework: Open Redirect via        │
+│                                                    │                │          │        │                   │                               │ crafted link                                                 │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-41844                   │
+│                                                    ├────────────────┤          │        │                   │                               ├──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-41846 │          │        │                   │                               │ Spring Framework: Spring Framework: Cross-site scripting     │
+│                                                    │                │          │        │                   │                               │ (XSS) via user-supplied values in JSP...                     │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-41846                   │
+│                                                    ├────────────────┤          │        │                   │                               ├──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-41853 │          │        │                   │                               │ Spring Framework: Spring Framework: Request smuggling        │
+│                                                    │                │          │        │                   │                               │ vulnerability in Spring MVC and WebFlux...                   │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-41853                   │
+│                                                    ├────────────────┼──────────┤        │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-22735 │ LOW      │        │                   │ 7.0.6, 6.2.17                 │ org.springframework/spring-webmvc:                           │
+│                                                    │                │          │        │                   │                               │ org.springframework/spring-webflux: Spring MVC and WebFlux:  │
+│                                                    │                │          │        │                   │                               │ Stream corruption vulnerability when using Server-Sent...    │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-22735                   │
+│                                                    ├────────────────┤          │        │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-22741 │          │        │                   │ 7.0.7, 6.2.18                 │ Spring MVC: Spring WebFlux: Spring MVC and Spring WebFlux:   │
+│                                                    │                │          │        │                   │                               │ Denial of Service...                                         │
+│                                                    │                │          │        │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-22741                   │
+└────────────────────────────────────────────────────┴────────────────┴──────────┴────────┴───────────────────┴───────────────────────────────┴──────────────────────────────────────────────────────────────┘
+
+Dockerfile (dockerfile)
+=======================
+Tests: 27 (SUCCESSES: 25, FAILURES: 2)
+Failures: 2 (UNKNOWN: 0, LOW: 1, MEDIUM: 0, HIGH: 1, CRITICAL: 0)
+
+DS-0002 (HIGH): Specify at least 1 USER command in Dockerfile with non-root user as argument
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Running containers with 'root' user can lead to a container escape situation. It is a best practice to run containers as non-root users, which can be done by adding a 'USER' statement to the Dockerfile.
+
+See https://avd.aquasec.com/misconfig/ds-0002
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+DS-0026 (LOW): Add HEALTHCHECK instruction in your Dockerfile
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+You should add HEALTHCHECK instruction in your docker container images to perform the health check on running containers.
+
+See https://avd.aquasec.com/misconfig/ds-0026
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+k8s/configmap-spring.yaml (kubernetes)
+======================================
+Tests: 101 (SUCCESSES: 100, FAILURES: 1)
+Failures: 1 (UNKNOWN: 0, LOW: 0, MEDIUM: 1, HIGH: 0, CRITICAL: 0)
+
+KSV-01010 (MEDIUM): ConfigMap 'spring-app-config' in 'devops' namespace stores sensitive contents in key(s) or value(s) '{"SERVER_PORT"}'
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Storing sensitive content such as usernames and email addresses in configMaps is unsafe
+
+See https://avd.aquasec.com/misconfig/ksv-01010
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+k8s/deploy-spring.yaml (kubernetes)
+===================================
+Tests: 102 (SUCCESSES: 84, FAILURES: 18)
+Failures: 18 (UNKNOWN: 0, LOW: 10, MEDIUM: 5, HIGH: 3, CRITICAL: 0)
+
+KSV-0001 (MEDIUM): Container 'student-app' of Deployment 'student-management-deployment' should set 'securityContext.allowPrivilegeEscalation' to false
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+A program inside the container can elevate its own privileges and run as root, which might give the program control over the container and node.
+
+See https://avd.aquasec.com/misconfig/ksv-0001
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ k8s/deploy-spring.yaml:19-64
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  19 ┌         - name: student-app
+  20 │           image: charfaaa/student-management:latest
+  21 │           ports:
+  22 │             - containerPort: 8089
+  23 │               name: http
+  24 │           env:
+  25 │             - name: SERVER_PORT
+  26 │               valueFrom:
+  27 └                 configMapKeyRef:
+  ..   
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0003 (LOW): Container 'student-app' of Deployment 'student-management-deployment' should add 'ALL' to 'securityContext.capabilities.drop'
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+The container should drop all default capabilities and add only those that are needed for its execution.
+
+See https://avd.aquasec.com/misconfig/ksv-0003
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ k8s/deploy-spring.yaml:19-64
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  19 ┌         - name: student-app
+  20 │           image: charfaaa/student-management:latest
+  21 │           ports:
+  22 │             - containerPort: 8089
+  23 │               name: http
+  24 │           env:
+  25 │             - name: SERVER_PORT
+  26 │               valueFrom:
+  27 └                 configMapKeyRef:
+  ..   
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0004 (LOW): Container 'student-app' of 'deployment' 'student-management-deployment' in 'devops' namespace should set securityContext.capabilities.drop
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Security best practices require containers to run with minimal required capabilities.
+
+See https://avd.aquasec.com/misconfig/ksv-0004
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ k8s/deploy-spring.yaml:19-64
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  19 ┌         - name: student-app
+  20 │           image: charfaaa/student-management:latest
+  21 │           ports:
+  22 │             - containerPort: 8089
+  23 │               name: http
+  24 │           env:
+  25 │             - name: SERVER_PORT
+  26 │               valueFrom:
+  27 └                 configMapKeyRef:
+  ..   
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0011 (LOW): Container 'student-app' of Deployment 'student-management-deployment' should set 'resources.limits.cpu'
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Enforcing CPU limits prevents DoS via resource exhaustion.
+
+See https://avd.aquasec.com/misconfig/ksv-0011
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ k8s/deploy-spring.yaml:19-64
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  19 ┌         - name: student-app
+  20 │           image: charfaaa/student-management:latest
+  21 │           ports:
+  22 │             - containerPort: 8089
+  23 │               name: http
+  24 │           env:
+  25 │             - name: SERVER_PORT
+  26 │               valueFrom:
+  27 └                 configMapKeyRef:
+  ..   
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0012 (MEDIUM): Container 'student-app' of Deployment 'student-management-deployment' should set 'securityContext.runAsNonRoot' to true
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Force the running image to run as a non-root user to ensure least privileges.
+
+See https://avd.aquasec.com/misconfig/ksv-0012
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ k8s/deploy-spring.yaml:19-64
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  19 ┌         - name: student-app
+  20 │           image: charfaaa/student-management:latest
+  21 │           ports:
+  22 │             - containerPort: 8089
+  23 │               name: http
+  24 │           env:
+  25 │             - name: SERVER_PORT
+  26 │               valueFrom:
+  27 └                 configMapKeyRef:
+  ..   
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0013 (MEDIUM): Container 'student-app' of Deployment 'student-management-deployment' should specify an image tag
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+It is best to avoid using the ':latest' image tag when deploying containers in production. Doing so makes it hard to track which version of the image is running, and hard to roll back the version.
+
+See https://avd.aquasec.com/misconfig/ksv-0013
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ k8s/deploy-spring.yaml:19-64
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  19 ┌         - name: student-app
+  20 │           image: charfaaa/student-management:latest
+  21 │           ports:
+  22 │             - containerPort: 8089
+  23 │               name: http
+  24 │           env:
+  25 │             - name: SERVER_PORT
+  26 │               valueFrom:
+  27 └                 configMapKeyRef:
+  ..   
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0014 (HIGH): Container 'student-app' of Deployment 'student-management-deployment' should set 'securityContext.readOnlyRootFilesystem' to true
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+An immutable root file system prevents applications from writing to their local disk. This can limit intrusions, as attackers will not be able to tamper with the file system or write foreign executables to disk.
+
+See https://avd.aquasec.com/misconfig/ksv-0014
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ k8s/deploy-spring.yaml:19-64
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  19 ┌         - name: student-app
+  20 │           image: charfaaa/student-management:latest
+  21 │           ports:
+  22 │             - containerPort: 8089
+  23 │               name: http
+  24 │           env:
+  25 │             - name: SERVER_PORT
+  26 │               valueFrom:
+  27 └                 configMapKeyRef:
+  ..   
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0015 (LOW): Container 'student-app' of Deployment 'student-management-deployment' should set 'resources.requests.cpu'
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+When containers have resource requests specified, the scheduler can make better decisions about which nodes to place pods on, and how to deal with resource contention.
+
+See https://avd.aquasec.com/misconfig/ksv-0015
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ k8s/deploy-spring.yaml:19-64
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  19 ┌         - name: student-app
+  20 │           image: charfaaa/student-management:latest
+  21 │           ports:
+  22 │             - containerPort: 8089
+  23 │               name: http
+  24 │           env:
+  25 │             - name: SERVER_PORT
+  26 │               valueFrom:
+  27 └                 configMapKeyRef:
+  ..   
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0016 (LOW): Container 'student-app' of Deployment 'student-management-deployment' should set 'resources.requests.memory'
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+When containers have memory requests specified, the scheduler can make better decisions about which nodes to place pods on, and how to deal with resource contention.
+
+See https://avd.aquasec.com/misconfig/ksv-0016
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ k8s/deploy-spring.yaml:19-64
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  19 ┌         - name: student-app
+  20 │           image: charfaaa/student-management:latest
+  21 │           ports:
+  22 │             - containerPort: 8089
+  23 │               name: http
+  24 │           env:
+  25 │             - name: SERVER_PORT
+  26 │               valueFrom:
+  27 └                 configMapKeyRef:
+  ..   
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0018 (LOW): Container 'student-app' of Deployment 'student-management-deployment' should set 'resources.limits.memory'
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Enforcing memory limits prevents DoS via resource exhaustion.
+
+See https://avd.aquasec.com/misconfig/ksv-0018
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ k8s/deploy-spring.yaml:19-64
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  19 ┌         - name: student-app
+  20 │           image: charfaaa/student-management:latest
+  21 │           ports:
+  22 │             - containerPort: 8089
+  23 │               name: http
+  24 │           env:
+  25 │             - name: SERVER_PORT
+  26 │               valueFrom:
+  27 └                 configMapKeyRef:
+  ..   
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0020 (LOW): Container 'student-app' of Deployment 'student-management-deployment' should set 'securityContext.runAsUser' > 10000
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Force the container to run with user ID > 10000 to avoid conflicts with the host’s user table.
+
+See https://avd.aquasec.com/misconfig/ksv-0020
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ k8s/deploy-spring.yaml:19-64
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  19 ┌         - name: student-app
+  20 │           image: charfaaa/student-management:latest
+  21 │           ports:
+  22 │             - containerPort: 8089
+  23 │               name: http
+  24 │           env:
+  25 │             - name: SERVER_PORT
+  26 │               valueFrom:
+  27 └                 configMapKeyRef:
+  ..   
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0021 (LOW): Container 'student-app' of Deployment 'student-management-deployment' should set 'securityContext.runAsGroup' > 10000
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Force the container to run with group ID > 10000 to avoid conflicts with the host’s user table.
+
+See https://avd.aquasec.com/misconfig/ksv-0021
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ k8s/deploy-spring.yaml:19-64
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  19 ┌         - name: student-app
+  20 │           image: charfaaa/student-management:latest
+  21 │           ports:
+  22 │             - containerPort: 8089
+  23 │               name: http
+  24 │           env:
+  25 │             - name: SERVER_PORT
+  26 │               valueFrom:
+  27 └                 configMapKeyRef:
+  ..   
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0030 (LOW): Either Pod or Container should set 'securityContext.seccompProfile.type' to 'RuntimeDefault'
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+According to pod security standard 'Seccomp', the RuntimeDefault seccomp profile must be required, or allow specific additional profiles.
+
+See https://avd.aquasec.com/misconfig/ksv-0030
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ k8s/deploy-spring.yaml:19-64
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  19 ┌         - name: student-app
+  20 │           image: charfaaa/student-management:latest
+  21 │           ports:
+  22 │             - containerPort: 8089
+  23 │               name: http
+  24 │           env:
+  25 │             - name: SERVER_PORT
+  26 │               valueFrom:
+  27 └                 configMapKeyRef:
+  ..   
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0104 (MEDIUM): container "student-app" of deployment "student-management-deployment" in "devops" namespace should specify a seccomp profile
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+A program inside the container can bypass Seccomp protection policies.
+
+See https://avd.aquasec.com/misconfig/ksv-0104
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ k8s/deploy-spring.yaml:19-64
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  19 ┌         - name: student-app
+  20 │           image: charfaaa/student-management:latest
+  21 │           ports:
+  22 │             - containerPort: 8089
+  23 │               name: http
+  24 │           env:
+  25 │             - name: SERVER_PORT
+  26 │               valueFrom:
+  27 └                 configMapKeyRef:
+  ..   
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0106 (LOW): container should drop all
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Containers must drop ALL capabilities, and are only permitted to add back the NET_BIND_SERVICE capability.
+
+See https://avd.aquasec.com/misconfig/ksv-0106
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ k8s/deploy-spring.yaml:19-64
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  19 ┌         - name: student-app
+  20 │           image: charfaaa/student-management:latest
+  21 │           ports:
+  22 │             - containerPort: 8089
+  23 │               name: http
+  24 │           env:
+  25 │             - name: SERVER_PORT
+  26 │               valueFrom:
+  27 └                 configMapKeyRef:
+  ..   
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0118 (HIGH): container student-management-deployment in devops namespace is using the default security context
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Security context controls the allocation of security parameters for the pod/container/volume, ensuring the appropriate level of protection. Relying on default security context may expose vulnerabilities to potential attacks that rely on privileged access.
+
+See https://avd.aquasec.com/misconfig/ksv-0118
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ k8s/deploy-spring.yaml:19-64
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  19 ┌         - name: student-app
+  20 │           image: charfaaa/student-management:latest
+  21 │           ports:
+  22 │             - containerPort: 8089
+  23 │               name: http
+  24 │           env:
+  25 │             - name: SERVER_PORT
+  26 │               valueFrom:
+  27 └                 configMapKeyRef:
+  ..   
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0118 (HIGH): deployment student-management-deployment in devops namespace is using the default security context, which allows root privileges
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Security context controls the allocation of security parameters for the pod/container/volume, ensuring the appropriate level of protection. Relying on default security context may expose vulnerabilities to potential attacks that rely on privileged access.
+
+See https://avd.aquasec.com/misconfig/ksv-0118
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ k8s/deploy-spring.yaml:17-64
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  17 ┌     spec:
+  18 │       containers:
+  19 │         - name: student-app
+  20 │           image: charfaaa/student-management:latest
+  21 │           ports:
+  22 │             - containerPort: 8089
+  23 │               name: http
+  24 │           env:
+  25 └             - name: SERVER_PORT
+  ..   
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0125 (MEDIUM): Container student-app in deployment student-management-deployment (namespace: devops) uses an image from an untrusted registry.
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Ensure that all containers use images only from trusted registry domains.
+
+See https://avd.aquasec.com/misconfig/ksv-0125
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ k8s/deploy-spring.yaml:19-64
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  19 ┌         - name: student-app
+  20 │           image: charfaaa/student-management:latest
+  21 │           ports:
+  22 │             - containerPort: 8089
+  23 │               name: http
+  24 │           env:
+  25 │             - name: SERVER_PORT
+  26 │               valueFrom:
+  27 └                 configMapKeyRef:
+  ..   
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+k8s/deploy-sql.yaml (kubernetes)
+================================
+Tests: 102 (SUCCESSES: 86, FAILURES: 16)
+Failures: 16 (UNKNOWN: 0, LOW: 10, MEDIUM: 3, HIGH: 3, CRITICAL: 0)
+
+KSV-0001 (MEDIUM): Container 'mysql' of Deployment 'mysql-deployment' should set 'securityContext.allowPrivilegeEscalation' to false
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+A program inside the container can elevate its own privileges and run as root, which might give the program control over the container and node.
+
+See https://avd.aquasec.com/misconfig/ksv-0001
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ k8s/deploy-sql.yaml:19-30
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  19 ┌         - name: mysql
+  20 │           image: mysql:8.0
+  21 │           env:
+  22 │             - name: MYSQL_ROOT_PASSWORD
+  23 │               value: "password123"
+  24 │             - name: MYSQL_DATABASE
+  25 │               value: "studentdb"
+  26 │           ports:
+  27 └             - containerPort: 3306
+  ..   
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0003 (LOW): Container 'mysql' of Deployment 'mysql-deployment' should add 'ALL' to 'securityContext.capabilities.drop'
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+The container should drop all default capabilities and add only those that are needed for its execution.
+
+See https://avd.aquasec.com/misconfig/ksv-0003
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ k8s/deploy-sql.yaml:19-30
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  19 ┌         - name: mysql
+  20 │           image: mysql:8.0
+  21 │           env:
+  22 │             - name: MYSQL_ROOT_PASSWORD
+  23 │               value: "password123"
+  24 │             - name: MYSQL_DATABASE
+  25 │               value: "studentdb"
+  26 │           ports:
+  27 └             - containerPort: 3306
+  ..   
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0004 (LOW): Container 'mysql' of 'deployment' 'mysql-deployment' in 'devops' namespace should set securityContext.capabilities.drop
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Security best practices require containers to run with minimal required capabilities.
+
+See https://avd.aquasec.com/misconfig/ksv-0004
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ k8s/deploy-sql.yaml:19-30
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  19 ┌         - name: mysql
+  20 │           image: mysql:8.0
+  21 │           env:
+  22 │             - name: MYSQL_ROOT_PASSWORD
+  23 │               value: "password123"
+  24 │             - name: MYSQL_DATABASE
+  25 │               value: "studentdb"
+  26 │           ports:
+  27 └             - containerPort: 3306
+  ..   
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0011 (LOW): Container 'mysql' of Deployment 'mysql-deployment' should set 'resources.limits.cpu'
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Enforcing CPU limits prevents DoS via resource exhaustion.
+
+See https://avd.aquasec.com/misconfig/ksv-0011
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ k8s/deploy-sql.yaml:19-30
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  19 ┌         - name: mysql
+  20 │           image: mysql:8.0
+  21 │           env:
+  22 │             - name: MYSQL_ROOT_PASSWORD
+  23 │               value: "password123"
+  24 │             - name: MYSQL_DATABASE
+  25 │               value: "studentdb"
+  26 │           ports:
+  27 └             - containerPort: 3306
+  ..   
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0012 (MEDIUM): Container 'mysql' of Deployment 'mysql-deployment' should set 'securityContext.runAsNonRoot' to true
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Force the running image to run as a non-root user to ensure least privileges.
+
+See https://avd.aquasec.com/misconfig/ksv-0012
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ k8s/deploy-sql.yaml:19-30
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  19 ┌         - name: mysql
+  20 │           image: mysql:8.0
+  21 │           env:
+  22 │             - name: MYSQL_ROOT_PASSWORD
+  23 │               value: "password123"
+  24 │             - name: MYSQL_DATABASE
+  25 │               value: "studentdb"
+  26 │           ports:
+  27 └             - containerPort: 3306
+  ..   
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0014 (HIGH): Container 'mysql' of Deployment 'mysql-deployment' should set 'securityContext.readOnlyRootFilesystem' to true
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+An immutable root file system prevents applications from writing to their local disk. This can limit intrusions, as attackers will not be able to tamper with the file system or write foreign executables to disk.
+
+See https://avd.aquasec.com/misconfig/ksv-0014
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ k8s/deploy-sql.yaml:19-30
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  19 ┌         - name: mysql
+  20 │           image: mysql:8.0
+  21 │           env:
+  22 │             - name: MYSQL_ROOT_PASSWORD
+  23 │               value: "password123"
+  24 │             - name: MYSQL_DATABASE
+  25 │               value: "studentdb"
+  26 │           ports:
+  27 └             - containerPort: 3306
+  ..   
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0015 (LOW): Container 'mysql' of Deployment 'mysql-deployment' should set 'resources.requests.cpu'
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+When containers have resource requests specified, the scheduler can make better decisions about which nodes to place pods on, and how to deal with resource contention.
+
+See https://avd.aquasec.com/misconfig/ksv-0015
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ k8s/deploy-sql.yaml:19-30
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  19 ┌         - name: mysql
+  20 │           image: mysql:8.0
+  21 │           env:
+  22 │             - name: MYSQL_ROOT_PASSWORD
+  23 │               value: "password123"
+  24 │             - name: MYSQL_DATABASE
+  25 │               value: "studentdb"
+  26 │           ports:
+  27 └             - containerPort: 3306
+  ..   
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0016 (LOW): Container 'mysql' of Deployment 'mysql-deployment' should set 'resources.requests.memory'
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+When containers have memory requests specified, the scheduler can make better decisions about which nodes to place pods on, and how to deal with resource contention.
+
+See https://avd.aquasec.com/misconfig/ksv-0016
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ k8s/deploy-sql.yaml:19-30
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  19 ┌         - name: mysql
+  20 │           image: mysql:8.0
+  21 │           env:
+  22 │             - name: MYSQL_ROOT_PASSWORD
+  23 │               value: "password123"
+  24 │             - name: MYSQL_DATABASE
+  25 │               value: "studentdb"
+  26 │           ports:
+  27 └             - containerPort: 3306
+  ..   
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0018 (LOW): Container 'mysql' of Deployment 'mysql-deployment' should set 'resources.limits.memory'
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Enforcing memory limits prevents DoS via resource exhaustion.
+
+See https://avd.aquasec.com/misconfig/ksv-0018
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ k8s/deploy-sql.yaml:19-30
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  19 ┌         - name: mysql
+  20 │           image: mysql:8.0
+  21 │           env:
+  22 │             - name: MYSQL_ROOT_PASSWORD
+  23 │               value: "password123"
+  24 │             - name: MYSQL_DATABASE
+  25 │               value: "studentdb"
+  26 │           ports:
+  27 └             - containerPort: 3306
+  ..   
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0020 (LOW): Container 'mysql' of Deployment 'mysql-deployment' should set 'securityContext.runAsUser' > 10000
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Force the container to run with user ID > 10000 to avoid conflicts with the host’s user table.
+
+See https://avd.aquasec.com/misconfig/ksv-0020
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ k8s/deploy-sql.yaml:19-30
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  19 ┌         - name: mysql
+  20 │           image: mysql:8.0
+  21 │           env:
+  22 │             - name: MYSQL_ROOT_PASSWORD
+  23 │               value: "password123"
+  24 │             - name: MYSQL_DATABASE
+  25 │               value: "studentdb"
+  26 │           ports:
+  27 └             - containerPort: 3306
+  ..   
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0021 (LOW): Container 'mysql' of Deployment 'mysql-deployment' should set 'securityContext.runAsGroup' > 10000
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Force the container to run with group ID > 10000 to avoid conflicts with the host’s user table.
+
+See https://avd.aquasec.com/misconfig/ksv-0021
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ k8s/deploy-sql.yaml:19-30
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  19 ┌         - name: mysql
+  20 │           image: mysql:8.0
+  21 │           env:
+  22 │             - name: MYSQL_ROOT_PASSWORD
+  23 │               value: "password123"
+  24 │             - name: MYSQL_DATABASE
+  25 │               value: "studentdb"
+  26 │           ports:
+  27 └             - containerPort: 3306
+  ..   
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0030 (LOW): Either Pod or Container should set 'securityContext.seccompProfile.type' to 'RuntimeDefault'
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+According to pod security standard 'Seccomp', the RuntimeDefault seccomp profile must be required, or allow specific additional profiles.
+
+See https://avd.aquasec.com/misconfig/ksv-0030
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ k8s/deploy-sql.yaml:19-30
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  19 ┌         - name: mysql
+  20 │           image: mysql:8.0
+  21 │           env:
+  22 │             - name: MYSQL_ROOT_PASSWORD
+  23 │               value: "password123"
+  24 │             - name: MYSQL_DATABASE
+  25 │               value: "studentdb"
+  26 │           ports:
+  27 └             - containerPort: 3306
+  ..   
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0104 (MEDIUM): container "mysql" of deployment "mysql-deployment" in "devops" namespace should specify a seccomp profile
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+A program inside the container can bypass Seccomp protection policies.
+
+See https://avd.aquasec.com/misconfig/ksv-0104
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ k8s/deploy-sql.yaml:19-30
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  19 ┌         - name: mysql
+  20 │           image: mysql:8.0
+  21 │           env:
+  22 │             - name: MYSQL_ROOT_PASSWORD
+  23 │               value: "password123"
+  24 │             - name: MYSQL_DATABASE
+  25 │               value: "studentdb"
+  26 │           ports:
+  27 └             - containerPort: 3306
+  ..   
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0106 (LOW): container should drop all
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Containers must drop ALL capabilities, and are only permitted to add back the NET_BIND_SERVICE capability.
+
+See https://avd.aquasec.com/misconfig/ksv-0106
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ k8s/deploy-sql.yaml:19-30
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  19 ┌         - name: mysql
+  20 │           image: mysql:8.0
+  21 │           env:
+  22 │             - name: MYSQL_ROOT_PASSWORD
+  23 │               value: "password123"
+  24 │             - name: MYSQL_DATABASE
+  25 │               value: "studentdb"
+  26 │           ports:
+  27 └             - containerPort: 3306
+  ..   
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0118 (HIGH): container mysql-deployment in devops namespace is using the default security context
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Security context controls the allocation of security parameters for the pod/container/volume, ensuring the appropriate level of protection. Relying on default security context may expose vulnerabilities to potential attacks that rely on privileged access.
+
+See https://avd.aquasec.com/misconfig/ksv-0118
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ k8s/deploy-sql.yaml:19-30
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  19 ┌         - name: mysql
+  20 │           image: mysql:8.0
+  21 │           env:
+  22 │             - name: MYSQL_ROOT_PASSWORD
+  23 │               value: "password123"
+  24 │             - name: MYSQL_DATABASE
+  25 │               value: "studentdb"
+  26 │           ports:
+  27 └             - containerPort: 3306
+  ..   
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0118 (HIGH): deployment mysql-deployment in devops namespace is using the default security context, which allows root privileges
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Security context controls the allocation of security parameters for the pod/container/volume, ensuring the appropriate level of protection. Relying on default security context may expose vulnerabilities to potential attacks that rely on privileged access.
+
+See https://avd.aquasec.com/misconfig/ksv-0118
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ k8s/deploy-sql.yaml:17-34
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  17 ┌     spec:
+  18 │       containers:
+  19 │         - name: mysql
+  20 │           image: mysql:8.0
+  21 │           env:
+  22 │             - name: MYSQL_ROOT_PASSWORD
+  23 │               value: "password123"
+  24 │             - name: MYSQL_DATABASE
+  25 └               value: "studentdb"
+  ..   
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+reports/avant/gitleaks.json (secrets)
+=====================================
+Total: 2 (UNKNOWN: 0, LOW: 0, MEDIUM: 0, HIGH: 0, CRITICAL: 2)
+
+CRITICAL: AWS (aws-access-key-id)
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+AWS Access Key ID
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ reports/avant/gitleaks.json:49 (offset: 1769 bytes)
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  47     "StartColumn": 54,
+  48     "EndColumn": 73,
+  49 [   "Match": "********************",
+  50     "Secret": "********************",
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+CRITICAL: AWS (aws-access-key-id)
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+AWS Access Key ID
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ reports/avant/gitleaks.json:50 (offset: 1805 bytes)
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  48     "EndColumn": 73,
+  49     "Match": "********************",
+  50 [   "Secret": "********************",
+  51     "File": "src/main/java/tn/esprit/studentmanagement/demo/CloudStorageConfig.java",
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+

@@ -1,0 +1,48 @@
+                   
+                   
+┌─────────────────┐
+│ 4 Code Findings │
+└─────────────────┘
+                                                                                     
+  [36m[22m[24m  src/main/java/tn/esprit/studentmanagement/demo/PasswordHasher.java[0m
+    ❯❱ java.lang.security.audit.crypto.use-of-md5.use-of-md5
+          [31m[1m[24m❰❰ Blocking ❱❱[0m
+          Detected MD5 hash algorithm which is considered insecure. MD5 is not collision resistant and is
+          therefore not suitable as a cryptographic signature. Use HMAC instead.                         
+          Details: https://sg.run/ryJn                                                                   
+                                                                                                         
+           ▶▶┆ Autofix ▶ "SHA-512"
+           19┆ MessageDigest md = MessageDigest.getInstance("MD5");
+                                                                                              
+  [36m[22m[24m  src/main/java/tn/esprit/studentmanagement/demo/PathTraversalController.java[0m
+   ❯❯❱ java.spring.security.injection.tainted-file-path.tainted-file-path
+          [31m[1m[24m❰❰ Blocking ❱❱[0m
+          Detected user input controlling a file path. An attacker could control the location of this file, to
+          include going backwards in the directory with '../'. To address this, ensure that user-controlled   
+          variables in file paths are sanitized. You may also consider using a utility method such as         
+          org.apache.commons.io.FilenameUtils.getName(...) to only retrieve the file name from the path.      
+          Details: https://sg.run/x9o0                                                                        
+                                                                                                              
+           29┆ Path path = Paths.get(BASE_DIR + file);
+                                                                                             
+  [36m[22m[24m  src/main/java/tn/esprit/studentmanagement/demo/SqlInjectionController.java[0m
+   ❯❯❱ java.spring.security.injection.tainted-sql-string.tainted-sql-string
+          [31m[1m[24m❰❰ Blocking ❱❱[0m
+          User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL
+          strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL    
+          strings is a possible indicator of SQL injection, which could let an attacker steal or manipulate   
+          data from the database. Instead, use prepared statements (`connection.PreparedStatement`) or a safe 
+          library.                                                                                            
+          Details: https://sg.run/9rzz                                                                        
+                                                                                                              
+           30┆ String sql = "SELECT * FROM student WHERE first_name = '" + name + "'";
+   
+   ❯❯❱ java.lang.security.audit.formatted-sql-string.formatted-sql-string
+          [31m[1m[24m❰❰ Blocking ❱❱[0m
+          Detected a formatted string in a SQL statement. This could lead to SQL injection if variables in the
+          SQL statement are not properly sanitized. Use a prepared statements (java.sql.PreparedStatement)    
+          instead. You can obtain a PreparedStatement using 'connection.prepareStatement'.                    
+          Details: https://sg.run/OPXp                                                                        
+                                                                                                              
+           31┆ return entityManager.createNativeQuery(sql, Student.class).getResultList();
+
