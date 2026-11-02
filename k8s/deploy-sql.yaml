@@ -19,8 +19,16 @@ spec:
         - name: mysql
           image: mysql:8.0
           env:
+            # Plus aucun mot de passe en clair : tout vient du Secret Kubernetes
             - name: MYSQL_ROOT_PASSWORD
-              value: "password123"
+              valueFrom:
+                secretKeyRef: {name: spring-app-secret, key: root-password}
+            - name: MYSQL_USER
+              valueFrom:
+                secretKeyRef: {name: spring-app-secret, key: database-username}
+            - name: MYSQL_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: spring-app-secret, key: database-password}
             - name: MYSQL_DATABASE
               value: "studentdb"
           ports:
