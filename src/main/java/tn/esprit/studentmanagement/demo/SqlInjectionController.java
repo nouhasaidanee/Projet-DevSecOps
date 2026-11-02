@@ -11,11 +11,8 @@ import tn.esprit.studentmanagement.entities.Student;
 import java.util.List;
 
 /**
- * [FAILLE DEMO F1] Injection SQL (OWASP A05:2025 - Injection, CWE-89).
- * Ajoutee volontairement pour demontrer la detection SAST.
- * Le parametre "name" est concatene directement dans une requete SQL native.
- * Exemple d'attaque : /demo/sqli/search?name=' OR '1'='1
- * Correction attendue : requete parametree (setParameter) ou methode JPA derivee.
+ * [CORRIGE F1] Injection SQL : la valeur saisie est passee en parametre (:name),
+ * elle n'est plus jamais concatenee dans la requete.
  */
 @RestController
 @RequestMapping("/demo/sqli")
@@ -27,7 +24,9 @@ public class SqlInjectionController {
     @GetMapping("/search")
     @SuppressWarnings("unchecked")
     public List<Student> search(@RequestParam String name) {
-        String sql = "SELECT * FROM student WHERE first_name = '" + name + "'";
-        return entityManager.createNativeQuery(sql, Student.class).getResultList();
+        return entityManager
+                .createNativeQuery("SELECT * FROM student WHERE first_name = :name", Student.class)
+                .setParameter("name", name)
+                .getResultList();
     }
 }
