@@ -1,22 +1,20 @@
 package tn.esprit.studentmanagement.demo;
 
-import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.security.NoSuchAlgorithmException;
-
 /**
- * [FAILLE DEMO F5] Utilisation du hachage MD5 (voir PasswordHasher).
- * Le mot de passe transite en plus dans l'URL (il apparaitra dans les logs).
+ * [CORRIGE F5] Le mot de passe est envoye dans le corps de la requete (POST)
+ * et non plus dans l'URL, qui finit dans les logs et l'historique.
  */
 @RestController
 @RequestMapping("/demo/crypto")
 public class WeakCryptoController {
 
-    @GetMapping("/hash")
-    public String hash(@RequestParam String password) throws NoSuchAlgorithmException {
+    @PostMapping("/hash")
+    public String hash(@RequestBody String password) {
         return PasswordHasher.hash(password);
     }
 }
