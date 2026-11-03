@@ -1,5 +1,6 @@
 package tn.esprit.studentmanagement.demo;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -9,13 +10,8 @@ import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.studentmanagement.repositories.EnrollmentRepository;
 
 /**
- * [FAILLE DEMO F7] IDOR - Insecure Direct Object Reference
- * (OWASP A01:2025 - Broken Access Control, CWE-639).
- * Ajoutee volontairement pour demontrer un TEST UNITAIRE DE SECURITE (IdorSecurityTest).
- * "studentId" simule l'etudiant connecte (l'API n'a pas encore d'authentification).
- * La note est renvoyee sans verifier que l'inscription appartient bien a cet etudiant :
- * Alice peut lire la note de Bob en changeant simplement l'identifiant dans l'URL.
- * Correction attendue : verifier le proprietaire de la ressource et renvoyer 403 sinon.
+ * [CORRIGE F7] IDOR : avant de renvoyer la note, on verifie que l'inscription
+ * appartient bien a l'etudiant qui la demande. Sinon : 403 Forbidden.
  */
 @RestController
 @RequestMapping("/demo/idor")
@@ -31,7 +27,13 @@ public class IdorController {
     public ResponseEntity<Double> getGrade(@PathVariable Long enrollmentId,
                                            @RequestParam Long studentId) {
         return enrollmentRepository.findById(enrollmentId)
-                .map(enrollment -> ResponseEntity.ok(enrollment.getGrade()))
+                .map(enrollment -> {
+                    if (enrollment.getStudent() == null
+                            || !studentId.equals(enrollment.getStudent().getIdStudent())) {
+                        return ResponseEntity.status(HttpStatus.FORBIDDEN).<Double>build();
+                    }
+                    return ResponseEntity.ok(enrollment.getGrade());
+                })
                 .orElse(ResponseEntity.notFound().build());
     }
 }
