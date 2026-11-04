@@ -125,6 +125,53 @@ pipeline {
                 }
             }
         }
+        // 11. DEPLOY - le Secret est cree a partir de Jenkins Credentials (jamais ecrit dans Git)
+        stage('deploy') {
+            steps {
+                withCredentials([string(credentialsId: 'db-password', variable: 'DB_PASS'),
+                                 string(credentialsId: 'db-root-password', variable: 'DB_ROOT_PASS')]) {
+                    sh """
+                        kubectl create namespace devops --dry-run=client -o yaml | kubectl apply -f -
+                        kubectl -n devops create secret generic spring-app-secret \\
+                          --from-literal=database-url='jdbc:mysql://mysql-service.devops.svc.cluster.local:3306/studentdb?createDatabaseIfNotExist=true' \\
+                          --from-literal=database-username=student_app \\
+                          --from-literal=database-password="\$DB_PASS" \\
+                          --from-literal=root-password="\$DB_ROOT_PASS" \\
+                          --dry-run=client -o yaml | kubectl apply -f -
+                    """
+                }
+                sh '''
+                    sed "s|IMAGE_TAG|$IMAGE_TAG|" k8s/deploy-spring.yaml > deploy-spring.rendered.yaml
+                    kubectl apply -f k8s/configmap-spring.yaml -f k8s/pvc-sql.yaml -f k8s/service-sql.yaml \
+                                  -f k8s/service-spring.yaml -f k8s/networkpolicy-mysql.yaml -f k8s/deploy-sql.yaml
+                    kubectl apply -f deploy-spring.rendered.yaml
+                    kubectl -n devops rollout status deployment/mysql-deployment --timeout=600s
+                    kubectl -n devops rollout status deployment/student-management-deployment --timeout=600s
+                '''
+            }
+        }
+
+        // 12. DAST - ZAP attaque l'application EN FONCTIONNEMENT (non bloquant : observer avant de bloquer)
+        stage('dast') {
+            steps {
+                catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE') {
+                    sh '''
+                        chmod 777 reports
+                        docker run --rm --network host -v "$WORKSPACE/reports:/zap/wrk:rw" ghcr.io/zaproxy/zaproxy:stable \
+                          zap-baseline.py -t http://localhost:30089/student/students/getAllStudents \
+                          -r zap-report.html -J zap-report.json
+                    '''
+                }
+            }
+            post {
+                always {
+                    publishHTML(target: [reportDir: 'reports', reportFiles: 'zap-report.html',
+                                         reportName: 'Rapport DAST (ZAP)', keepAll: true,
+                                         alwaysLinkToLastBuild: true, allowMissing: true])
+                }
+            }
+        }
+
     }
 
     post {
