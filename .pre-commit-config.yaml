@@ -1,0 +1,14 @@
+# Hooks executes automatiquement avant chaque commit (shift-left).
+# Versions figees pour la securite de la supply chain.
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.24.0
+    hooks:
+      - id: gitleaks            # bloque les secrets (cles, tokens, mots de passe)
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: detect-private-key        # bloque les cles privees (SSH, TLS)
+      - id: check-added-large-files   # bloque les gros fichiers (dumps, binaires)
+      - id: check-merge-conflict      # bloque les fichiers avec des conflits non resolus
