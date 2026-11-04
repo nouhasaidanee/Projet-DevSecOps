@@ -9,6 +9,7 @@ pipeline {
 
     options {
         timestamps()
+        disableConcurrentBuilds()
         timeout(time: 60, unit: 'MINUTES')
         buildDiscarder(logRotator(numToKeepStr: '10'))
     }
@@ -122,6 +123,8 @@ pipeline {
                     sh 'echo "$DH_PASS" | docker login -u "$DH_USER" --password-stdin'
                     sh 'docker push $IMAGE_NAME:$IMAGE_TAG'
                     sh 'docker logout'
+                    // Nettoyage : l'image est sur Docker Hub, on libere le disque de l'agent
+                    sh 'docker rmi $IMAGE_NAME:$IMAGE_TAG || true'
                 }
             }
         }
