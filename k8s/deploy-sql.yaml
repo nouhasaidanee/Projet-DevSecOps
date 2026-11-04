@@ -5,6 +5,14 @@ metadata:
   namespace: devops
   labels:
     app: mysql
+  annotations:
+    # Exemptions justifiees : l'image officielle MySQL demarre en root pour preparer ses
+    # fichiers, puis bascule elle-meme sur l'utilisateur "mysql" (non-root).
+    checkov.io/skip1: CKV_K8S_23=Image officielle MySQL - demarre en root puis bascule sur l'utilisateur mysql
+    checkov.io/skip2: CKV_K8S_40=Image officielle MySQL - UID gere par l'image (utilisateur mysql)
+    checkov.io/skip3: CKV_K8S_22=MySQL doit ecrire dans son dossier de donnees
+    checkov.io/skip4: CKV_K8S_37=MySQL a besoin de capacites pour changer d'utilisateur au demarrage
+    checkov.io/skip5: CKV_K8S_28=Capacites par defaut necessaires au demarrage de l'image officielle
 spec:
   replicas: 1
   selector:
@@ -15,11 +23,35 @@ spec:
       labels:
         app: mysql
     spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: mysql
-          image: mysql:8.0
+          # Version figee (plus de tag flottant)
+          image: mysql:8.0.40
+          imagePullPolicy: Always
+          securityContext:
+            allowPrivilegeEscalation: false
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "1"
+              memory: "1Gi"
+          readinessProbe:
+            tcpSocket:
+              port: 3306
+            initialDelaySeconds: 20
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: 3306
+            initialDelaySeconds: 60
+            periodSeconds: 20
           env:
-            # Plus aucun mot de passe en clair : tout vient du Secret Kubernetes
             - name: MYSQL_ROOT_PASSWORD
               valueFrom:
                 secretKeyRef: {name: spring-app-secret, key: root-password}

@@ -9,3 +9,6 @@ data:
   SPRING_JPA_HIBERNATE_DDL_AUTO: "update"
   SPRING_JPA_SHOW_SQL: "false"
   SERVER_SERVLET_CONTEXT_PATH: "/student"
+  # Swagger desactive en production (fuite d'informations sur l'API)
+  SPRINGDOC_API_DOCS_ENABLED: "false"
+  SPRINGDOC_SWAGGER_UI_ENABLED: "false"

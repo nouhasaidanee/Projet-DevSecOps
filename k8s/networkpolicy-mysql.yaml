@@ -1,0 +1,19 @@
+# Seule l'application peut joindre MySQL sur le port 3306 : tout autre pod est bloque.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: mysql-allow-app-only
+  namespace: devops
+spec:
+  podSelector:
+    matchLabels:
+      app: mysql
+  policyTypes: ["Ingress"]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: student-app
+      ports:
+        - protocol: TCP
+          port: 3306

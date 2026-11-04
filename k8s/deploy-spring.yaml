@@ -5,6 +5,9 @@ metadata:
   namespace: devops
   labels:
     app: student-app
+  annotations:
+    # Exemption justifiee : Spring Boot lit sa configuration via des variables d'environnement.
+    checkov.io/skip1: CKV_K8S_35=Secrets injectes en variables d'environnement, lus par Spring Boot - risque accepte
 spec:
   replicas: 2
   selector:
@@ -15,50 +18,79 @@ spec:
       labels:
         app: student-app
     spec:
+      # Pas de token d'API Kubernetes dans le conteneur
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: student-app
-          image: charfaaa/student-management:latest
+          # Tag de version remplace par le pipeline (plus jamais :latest)
+          image: nouhasaidanee/student-management:IMAGE_TAG
+          imagePullPolicy: Always
           ports:
             - containerPort: 8089
               name: http
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "384Mi"
+            limits:
+              cpu: "1"
+              memory: "768Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 8089
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: 8089
+            initialDelaySeconds: 60
+            periodSeconds: 20
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
           env:
             - name: SERVER_PORT
               valueFrom:
-                configMapKeyRef:
-                  name: spring-app-config
-                  key: SERVER_PORT
+                configMapKeyRef: {name: spring-app-config, key: SERVER_PORT}
             - name: SPRING_PROFILES_ACTIVE
               valueFrom:
-                configMapKeyRef:
-                  name: spring-app-config
-                  key: SPRING_PROFILES_ACTIVE
+                configMapKeyRef: {name: spring-app-config, key: SPRING_PROFILES_ACTIVE}
             - name: SPRING_JPA_HIBERNATE_DDL_AUTO
               valueFrom:
-                configMapKeyRef:
-                  name: spring-app-config
-                  key: SPRING_JPA_HIBERNATE_DDL_AUTO
+                configMapKeyRef: {name: spring-app-config, key: SPRING_JPA_HIBERNATE_DDL_AUTO}
             - name: SPRING_JPA_SHOW_SQL
               valueFrom:
-                configMapKeyRef:
-                  name: spring-app-config
-                  key: SPRING_JPA_SHOW_SQL
+                configMapKeyRef: {name: spring-app-config, key: SPRING_JPA_SHOW_SQL}
             - name: SERVER_SERVLET_CONTEXT_PATH
               valueFrom:
-                configMapKeyRef:
-                  name: spring-app-config
-                  key: SERVER_SERVLET_CONTEXT_PATH
+                configMapKeyRef: {name: spring-app-config, key: SERVER_SERVLET_CONTEXT_PATH}
+            - name: SPRINGDOC_API_DOCS_ENABLED
+              valueFrom:
+                configMapKeyRef: {name: spring-app-config, key: SPRINGDOC_API_DOCS_ENABLED}
+            - name: SPRINGDOC_SWAGGER_UI_ENABLED
+              valueFrom:
+                configMapKeyRef: {name: spring-app-config, key: SPRINGDOC_SWAGGER_UI_ENABLED}
             - name: SPRING_DATASOURCE_URL
               valueFrom:
-                secretKeyRef:
-                  name: spring-app-secret
-                  key: database-url
+                secretKeyRef: {name: spring-app-secret, key: database-url}
             - name: SPRING_DATASOURCE_USERNAME
               valueFrom:
-                secretKeyRef:
-                  name: spring-app-secret
-                  key: database-username
+                secretKeyRef: {name: spring-app-secret, key: database-username}
             - name: SPRING_DATASOURCE_PASSWORD
               valueFrom:
-                secretKeyRef:
-                  name: spring-app-secret
-                  key: database-password
+                secretKeyRef: {name: spring-app-secret, key: database-password}
+      volumes:
+        # Seul dossier inscriptible (Spring Boot en a besoin), le reste est en lecture seule
+        - name: tmp
+          emptyDir: {}
