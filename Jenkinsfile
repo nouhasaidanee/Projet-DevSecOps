@@ -187,6 +187,26 @@ pipeline {
         }
         failure {
             echo 'Pipeline BLOQUE : un controle de securite a echoue. Voir les rapports archives.'
+            emailext(
+                to: 'nouha.saidane@esprit.tn',
+                mimeType: 'text/html',
+                subject: "BLOQUE - ${env.JOB_NAME} #${env.BUILD_NUMBER} : un controle de securite a echoue",
+                body: """<h2 style="color:#c0392b">Pipeline DevSecOps bloque</h2>
+                         <p>Le build <b>#${env.BUILD_NUMBER}</b> a ete arrete par un controle de securite.
+                         <b>Aucune image n'a ete publiee ni deployee.</b></p>
+                         <p>Etape en echec et details : <a href="${env.BUILD_URL}console">log du build</a></p>
+                         <p>Rapports de securite : <a href="${env.BUILD_URL}artifact/reports/">rapports archives</a></p>"""
+            )
+        }
+        fixed {
+            emailext(
+                to: 'nouha.saidane@esprit.tn',
+                mimeType: 'text/html',
+                subject: "REPARE - ${env.JOB_NAME} #${env.BUILD_NUMBER} : tous les controles passent",
+                body: """<h2 style="color:#27ae60">Pipeline DevSecOps repare</h2>
+                         <p>Le build <b>#${env.BUILD_NUMBER}</b> passe de nouveau tous les controles de securite.</p>
+                         <p><a href="${env.BUILD_URL}">Voir le build</a></p>"""
+            )
         }
     }
 }
