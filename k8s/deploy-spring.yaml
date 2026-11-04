@@ -29,7 +29,7 @@ spec:
       containers:
         - name: student-app
           # Tag de version remplace par le pipeline (plus jamais :latest)
-          image: nouhasaidanee/student-management:IMAGE_TAG
+          image: nouhasd/student-management:IMAGE_TAG
           imagePullPolicy: Always
           ports:
             - containerPort: 8089
