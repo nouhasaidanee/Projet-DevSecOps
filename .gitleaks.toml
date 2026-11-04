@@ -1,0 +1,7 @@
+# Configuration Gitleaks : regles par defaut + exemption documentee
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Rapports de scan archives (preuves 'avant'), deja nettoyes et masques"
+paths = ['''reports/''']
