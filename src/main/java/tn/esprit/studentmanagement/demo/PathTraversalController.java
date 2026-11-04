@@ -20,7 +20,7 @@ import java.nio.file.Paths;
 @RequestMapping("/demo/files")
 public class PathTraversalController {
 
-    private static final Path BASE_DIR = Paths.get("/tmp/student-files").toAbsolutePath().normalize();
+    private static final Path BASE_DIR = Paths.get("/var/lib/student-management/files").toAbsolutePath().normalize();
 
     @GetMapping("/download")
     public ResponseEntity<byte[]> download(@RequestParam String file) throws IOException {
