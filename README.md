@@ -8,3 +8,5 @@ Objectif du projet : transformer le pipeline DevOps existant en pipeline **DevSe
 
 ⚠️ Le package `tn.esprit.studentmanagement.demo` contient des failles **volontaires**
 à but pédagogique. Voir [`docs/FAILLES-DEMO.md`](docs/FAILLES-DEMO.md).
+
+Pipeline DevSecOps : declenchement automatique a chaque push (webhook GitHub).
