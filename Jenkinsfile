@@ -16,6 +16,7 @@ pipeline {
 
     // Execution automatique : Jenkins verifie le depot toutes les 5 minutes
     triggers {
+        githubPush()   // declenchement immediat via webhook GitHub
         pollSCM('H/5 * * * *')
     }
 
