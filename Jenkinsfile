@@ -73,6 +73,7 @@ pipeline {
         ZAP_IMAGE   = 'ghcr.io/zaproxy/zaproxy@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af'
         APP_URL     = 'http://localhost:30089/student/students/getAllStudents'
         NOTIFY_TO   = 'nouha.saidane@esprit.tn'   // destinataire des notifications
+        ES_URL      = 'http://localhost:9200'      // Elasticsearch : historique et tendance (Kibana)
     }
 
     stages {
@@ -312,6 +313,11 @@ pipeline {
     // =====================================================================================
     post {
         always {
+            // Historisation long terme : resume chiffre de chaque build envoye a Elasticsearch,
+            // visualise dans Kibana (tendance par outil). Ne bloque jamais le pipeline.
+            withEnv(["BUILD_RESULT=${currentBuild.currentResult}"]) {
+                sh 'python3 scripts/push-metrics.py'
+            }
             // Historisation : tous les rapports de securite sont conserves avec chaque build
             archiveArtifacts artifacts: 'reports/**', allowEmptyArchive: true
         }
