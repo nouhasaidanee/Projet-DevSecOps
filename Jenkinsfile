@@ -84,7 +84,7 @@ pipeline {
         stage('Checkout') {
             steps {
                 checkout scm
-                sh 'mkdir -p reports'     // dossier commun a tous les rapports de securite
+                sh 'rm -rf reports && mkdir -p reports'   // dossier vide a chaque build : aucun ancien rapport
             }
         }
 
