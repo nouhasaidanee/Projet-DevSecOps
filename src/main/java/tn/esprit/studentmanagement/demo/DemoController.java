@@ -12,9 +12,10 @@ public class DemoController {
     @PersistenceContext
     private EntityManager em;
 
-    @GetMapping("/demo/search")
+        @GetMapping("/demo/search")
     public Object search(@RequestParam String name) {
-        String sql = "SELECT * FROM student WHERE first_name = '" + name + "'";
-        return em.createNativeQuery(sql).getResultList();
+        return em.createNativeQuery("SELECT * FROM student WHERE first_name = :name")
+                 .setParameter("name", name)
+                 .getResultList();
     }
 }
