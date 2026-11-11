@@ -12,3 +12,13 @@ repos:
       - id: detect-private-key        # bloque les cles privees (SSH, TLS)
       - id: check-added-large-files   # bloque les gros fichiers (dumps, binaires)
       - id: check-merge-conflict      # bloque les fichiers avec des conflits non resolus
+
+  # SAST local : bloque un commit contenant une faille evidente (injection SQL,
+  # path traversal, cryptographie faible...). Memes regles que le stage sast_semgrep.
+  - repo: local
+    hooks:
+      - id: semgrep
+        name: Semgrep (failles de code evidentes)
+        entry: semgrep scan --config p/java --error --metrics=off --quiet
+        language: system
+        files: \.java$
