@@ -167,7 +167,7 @@ pipeline {
         // 6. IaC - NON BLOQUANT (avertissement) : "observer avant de bloquer"
         //    Checkov : manifestes Kubernetes (k8s/). Exemptions annotees dans les fichiers
         //      (checkov.io/skipN) avec leur justification. Sortie console + JSON
-        //      (reports/results_json.json).
+        //      (reports/checkov.json).
         //    Hadolint : bonnes pratiques du Dockerfile (reports/hadolint.json).
         //    Pas de pipe "| tee" : le shell sh de Jenkins (dash) ne connait pas PIPESTATUS,
         //    on conserve ainsi le vrai code de sortie de l'outil.
@@ -175,7 +175,7 @@ pipeline {
         stage('iac_scan') {
             steps {
                 catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE') {
-                    sh 'checkov -d k8s/ --compact --quiet -o cli -o json --output-file-path console,reports'
+                    sh 'checkov -d k8s/ --compact --quiet -o cli -o json --output-file-path console,reports/checkov.json'
                 }
                 catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE') {
                     sh 'hadolint --format json Dockerfile > reports/hadolint.json'
@@ -189,7 +189,7 @@ pipeline {
         // ---------------------------------------------------------------------------
         stage('docker_build') {
             steps {
-                sh 'docker build -t $IMAGE_NAME:$IMAGE_TAG .'
+                sh 'docker build --pull -t $IMAGE_NAME:$IMAGE_TAG .'   // --pull : image de base toujours a jour
             }
         }
 
