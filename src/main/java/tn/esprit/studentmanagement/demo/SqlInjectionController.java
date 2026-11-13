@@ -21,12 +21,11 @@ public class SqlInjectionController {
     @PersistenceContext
     private EntityManager entityManager;
 
-    @GetMapping("/search")
+        @GetMapping("/search")
     @SuppressWarnings("unchecked")
     public List<Student> search(@RequestParam String name) {
-        return entityManager
-                .createNativeQuery("SELECT * FROM student WHERE first_name = :name", Student.class)
-                .setParameter("name", name)
-                .getResultList();
+        // FAILLE VOLONTAIRE (demo) : la saisie est concatenee dans la requete SQL
+        String sql = "SELECT * FROM student WHERE first_name = '" + name + "'";
+        return entityManager.createNativeQuery(sql, Student.class).getResultList();
     }
 }
