@@ -24,8 +24,10 @@ public class SqlInjectionController {
         @GetMapping("/search")
     @SuppressWarnings("unchecked")
     public List<Student> search(@RequestParam String name) {
-        // FAILLE VOLONTAIRE (demo) : la saisie est concatenee dans la requete SQL
-        String sql = "SELECT * FROM student WHERE first_name = '" + name + "'";
-        return entityManager.createNativeQuery(sql, Student.class).getResultList();
+        return entityManager
+                .createNativeQuery("SELECT * FROM student WHERE first_name = :name", Student.class)
+                .setParameter("name", name)
+                .getResultList();
     }
+
 }
