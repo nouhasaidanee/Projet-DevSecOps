@@ -35,7 +35,8 @@
 //    sast_sonarqube      SonarQube          quality gate DevSecOps-Gate     -> BLOQUANT
 //    sast_semgrep        Semgrep            1 finding                       -> BLOQUANT
 //    scan_dependencies   Trivy (pom.xml)    CVE HIGH ou CRITICAL (CVSS>=7)  -> BLOQUANT
-//    iac_scan            Checkov, Hadolint  ecart de configuration          -> avertissement
+//    iac_scan            Checkov, Hadolint  ecart de configuration          -> BLOQUANT
+//                                           (apres une phase d'observation)
 //    docker_scan         Trivy (image)      CVE HIGH/CRITICAL corrigeable   -> BLOQUANT
 //    sign_image          Cosign             signature impossible            -> BLOQUANT
 //    verify_signature    Cosign             signature absente ou invalide   -> BLOQUANT
@@ -98,7 +99,7 @@ def deployTo(String ns, String port) {
         sh '''
             OUT="rendered/$NS"
             rm -rf "$OUT" && mkdir -p "$OUT"
-            for f in configmap-spring pvc-sql service-sql service-spring networkpolicy-mysql deploy-sql deploy-spring; do
+            for f in configmap-spring pvc-sql service-sql service-spring networkpolicy-mysql networkpolicy-app deploy-sql deploy-spring; do
                 sed -e "s|namespace: devops\\$|namespace: $NS|" \
                     -e "s|nodePort: 30089|nodePort: $NODE_PORT|" \
                     -e "s|nouhasd/student-management:IMAGE_TAG|$IMAGE_REF|" \
@@ -229,16 +230,17 @@ pipeline {
         }
 
         // ---------------------------------------------------------------------------
-        // 6. IaC - NON BLOQUANT (avertissement) : "observer avant de bloquer"
+        // 6. IaC - BLOQUANT (Checkov : manifestes Kubernetes ; Hadolint : Dockerfile)
+        //    "Durcir progressivement" : le stage a d'abord tourne en mode OBSERVATION
+        //    (avertissement). Les ecarts mesures ont ete corriges (image MySQL par
+        //    empreinte, NetworkPolicy de l'application, secrets MySQL montes en fichiers)
+        //    ou exemptes avec justification et date de revue. Le controle est
+        //    desormais BLOQUANT : toute nouvelle mauvaise configuration arrete le pipeline.
         // ---------------------------------------------------------------------------
         stage('iac_scan') {
             steps {
-                catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE') {
-                    sh 'checkov -d k8s/ --compact --quiet -o cli -o json --output-file-path console,reports/checkov.json'
-                }
-                catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE') {
-                    sh 'hadolint --format json Dockerfile > reports/hadolint.json'
-                }
+                sh 'checkov -d k8s/ --compact --quiet -o cli -o json --output-file-path console,reports/checkov.json'
+                sh 'hadolint --format json Dockerfile > reports/hadolint.json'
             }
         }
 

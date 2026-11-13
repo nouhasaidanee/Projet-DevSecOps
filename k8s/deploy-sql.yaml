@@ -15,6 +15,8 @@ metadata:
     checkov.io/skip5: CKV_K8S_28=Capacites par defaut necessaires au demarrage de l'image officielle
 spec:
   replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: mysql
@@ -29,8 +31,9 @@ spec:
           type: RuntimeDefault
       containers:
         - name: mysql
-          # Version figee (plus de tag flottant)
-          image: mysql:8.0.40
+          # Image figee par EMPREINTE (sha256) : un tag peut etre redirige vers une autre
+          # image, une empreinte non (Checkov CKV_K8S_43). Le tag reste pour la lisibilite.
+          image: mysql:8.0.40@sha256:d58ac93387f644e4e040c636b8f50494e78e5afc27ca0a87348b2f577da2b7ff
           imagePullPolicy: Always
           securityContext:
             allowPrivilegeEscalation: false
@@ -51,16 +54,16 @@ spec:
               port: 3306
             initialDelaySeconds: 120
             periodSeconds: 20
+          # Secrets lus depuis des FICHIERS (variables *_FILE de l'image officielle) et non
+          # plus en variables d'environnement : ils n'apparaissent pas dans
+          # "kubectl describe" ni dans l'environnement des processus (Checkov CKV_K8S_35).
           env:
-            - name: MYSQL_ROOT_PASSWORD
-              valueFrom:
-                secretKeyRef: {name: spring-app-secret, key: root-password}
-            - name: MYSQL_USER
-              valueFrom:
-                secretKeyRef: {name: spring-app-secret, key: database-username}
-            - name: MYSQL_PASSWORD
-              valueFrom:
-                secretKeyRef: {name: spring-app-secret, key: database-password}
+            - name: MYSQL_ROOT_PASSWORD_FILE
+              value: /run/secrets/mysql/root-password
+            - name: MYSQL_USER_FILE
+              value: /run/secrets/mysql/database-username
+            - name: MYSQL_PASSWORD_FILE
+              value: /run/secrets/mysql/database-password
             - name: MYSQL_DATABASE
               value: "studentdb"
           ports:
@@ -68,7 +71,22 @@ spec:
           volumeMounts:
             - name: mysql-storage
               mountPath: /var/lib/mysql
+            - name: mysql-secrets
+              mountPath: /run/secrets/mysql
+              readOnly: true
       volumes:
         - name: mysql-storage
           persistentVolumeClaim:
             claimName: mysql-pvc
+        # Seules les 3 cles utiles du Secret sont montees, en lecture seule pour root
+        - name: mysql-secrets
+          secret:
+            secretName: spring-app-secret
+            defaultMode: 0400
+            items:
+              - key: root-password
+                path: root-password
+              - key: database-username
+                path: database-username
+              - key: database-password
+                path: database-password

@@ -1,0 +1,18 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: student-app-allow-http-only
+  namespace: devops
+spec:
+  # S'applique aux pods de l'application Spring Boot
+  podSelector:
+    matchLabels:
+      app: student-app
+  policyTypes:
+    - Ingress
+  # Seul le port HTTP de l'application (8089) est accessible ; tout autre port du pod
+  # est refuse (principe du refus par defaut, Checkov CKV2_K8S_6).
+  ingress:
+    - ports:
+        - protocol: TCP
+          port: 8089

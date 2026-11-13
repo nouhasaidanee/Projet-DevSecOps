@@ -8,6 +8,8 @@ metadata:
   annotations:
     # Exemption justifiee : Spring Boot lit sa configuration via des variables d'environnement.
     checkov.io/skip1: CKV_K8S_35=Secrets injectes en variables d'environnement, lus par Spring Boot - risque accepte
+    checkov.io/skip2: CKV_K8S_43=Faux positif - IMAGE_TAG remplace par le pipeline par l'empreinte sha256 signee (Cosign) - revue le 2026-12-31
+    checkov.io/skip2: CKV_K8S_43=Faux positif - IMAGE_TAG remplace par le pipeline par l'empreinte sha256 signee (Cosign) - revue le 2026-12-31
 spec:
   replicas: 1
   selector:
