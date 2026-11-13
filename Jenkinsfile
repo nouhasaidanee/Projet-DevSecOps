@@ -59,9 +59,11 @@ pipeline {
     }
 
     // Declenchement AUTOMATIQUE a chaque push, sans intervention manuelle
+    // Declenchement EVENEMENTIEL a chaque push : GitHub envoie un webhook signe (HMAC,
+    // secret partage verifie par Jenkins) a travers un tunnel HTTPS ngrok qui n'expose
+    // que /github-webhook/. Aucun polling : Jenkins n'interroge jamais le depot.
     triggers {
-        githubPush()             // immediat : webhook GitHub -> relais smee -> Jenkins
-        pollSCM('H/5 * * * *')   // filet de securite : verifie le depot toutes les 5 min
+        githubPush()
     }
 
     environment {
